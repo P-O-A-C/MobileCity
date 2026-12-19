@@ -16,8 +16,9 @@
     :root { --bg:#080d18; --panel:rgba(17,27,47,.82); --line:rgba(135,170,230,.19); --text:#f4f7ff; --muted:#aab7d0; --blue:#35a7ff; --cyan:#55e3f2; }
     * { box-sizing:border-box; }
     body { margin:0; min-height:100vh; color:var(--text); font-family:Arial,Helvetica,sans-serif; background:radial-gradient(ellipse at 15% 10%,rgba(31,117,210,.25),transparent 38%),radial-gradient(ellipse at 90% 30%,rgba(28,213,229,.13),transparent 34%),linear-gradient(145deg,#070b14 0%,#101a2e 52%,#080d18 100%); overflow-x:hidden; }
-    body::before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.15; background-image:linear-gradient(rgba(100,160,220,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(100,160,220,.16) 1px,transparent 1px); background-size:42px 42px; mask-image:linear-gradient(to bottom,black,transparent 85%); }
-    .wrap { width:min(100% - 32px,760px); margin:0 auto; padding:34px 0 42px; position:relative; }
+    body::before { content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.10; background-image:linear-gradient(rgba(100,160,220,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(100,160,220,.16) 1px,transparent 1px); background-size:42px 42px; mask-image:linear-gradient(to bottom,black,transparent 85%); }
+    body::after { content:""; position:fixed; inset:0; z-index:0; pointer-events:none; background:linear-gradient(180deg,rgba(5,12,25,.76),rgba(5,12,25,.84)),url("./mobile-city-bg.webp") center center / cover no-repeat; opacity:.95; }
+    .wrap { width:min(100% - 32px,760px); margin:0 auto; padding:34px 0 42px; position:relative; z-index:1; }
     header { text-align:center; margin-bottom:24px; }
     .mark { width:76px; height:76px; margin:0 auto 15px; border-radius:23px; display:grid; place-items:center; font-size:27px; font-weight:900; letter-spacing:-2px; color:#06101d; background:linear-gradient(135deg,var(--cyan),var(--blue)); box-shadow:0 12px 38px rgba(53,167,255,.28); }
     h1 { margin:0; font-size:clamp(34px,8vw,52px); letter-spacing:-1.8px; }
@@ -34,7 +35,10 @@
     .icon { width:43px; height:43px; flex:0 0 43px; border-radius:13px; display:grid; place-items:center; background:rgba(53,167,255,.13); color:var(--cyan); font-size:20px; font-weight:800; }
     .tile b { display:block; font-size:14px; } .tile small { display:block; margin-top:5px; color:var(--muted); font-size:11px; }
     .install { margin:0 0 16px; display:none; }
-    .install.visible { display:flex; justify-content:center; cursor:pointer; }
+    .install.visible { display:flex; justify-content:space-between; cursor:pointer; width:100%; padding:14px 18px; border-color:rgba(85,227,242,.58); background:linear-gradient(100deg,rgba(19,48,79,.94),rgba(12,25,45,.94)); box-shadow:0 0 0 1px rgba(53,167,255,.10),0 8px 28px rgba(0,110,220,.16); }
+    .install.visible .install-arrow { width:42px; height:42px; flex:0 0 42px; display:grid; place-items:center; border-radius:50%; color:#06101d; font-size:25px; font-weight:900; background:linear-gradient(135deg,var(--cyan),var(--blue)); box-shadow:0 0 20px rgba(53,167,255,.42); animation:arrowPulse 1.7s ease-in-out infinite; }
+    @keyframes arrowPulse { 0%,100% { transform:translateY(0); box-shadow:0 0 12px rgba(53,167,255,.28); } 50% { transform:translateY(4px); box-shadow:0 0 24px rgba(85,227,242,.65); } }
+    @media (prefers-reduced-motion: reduce) { .install.visible .install-arrow { animation:none; } }
     .ios-help { display:none; margin:0 0 16px; padding:12px 14px; border:1px solid var(--line); border-radius:14px; background:var(--panel); color:var(--muted); font-size:12px; line-height:1.6; text-align:center; }
     .ios-help.visible { display:block; }
     .location { margin-top:12px; padding:18px; border:1px solid rgba(85,227,242,.28); border-radius:18px; background:linear-gradient(110deg,rgba(27,91,119,.27),rgba(17,27,47,.88)); display:flex; align-items:center; justify-content:space-between; gap:15px; }
@@ -54,7 +58,7 @@
     </header>
 
     <button id="installBtn" class="tile install" type="button">
-      <span class="icon">＋</span><span><b>Install Mobile City</b><small>Add the app to your home screen</small></span>
+      <span class="icon">＋</span><span style="flex:1"><b>Install Mobile City</b><small>Add the app to your home screen</small></span><span class="install-arrow" aria-hidden="true">↓</span>
     </button>
     <div id="iosHelp" class="ios-help">To install Mobile City: tap the Share button in Safari, then choose “Add to Home Screen”.</div>
 

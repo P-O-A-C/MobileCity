@@ -7,6 +7,7 @@ Files:
 - MobileCity.html: compatibility redirect to index.html for the previous URL
 - manifest.json: installable app settings
 - service-worker.js: offline cache and PWA support
+- mobile-city-bg.webp: compressed background artwork for faster loading
 - icon-192.png, icon-512.png, icon-512-maskable.png: app icons
 
 After uploading, open:
@@ -28,3 +29,8 @@ NOTES:
 - Facebook and Vodafone Cash are still placeholders because their official details were not supplied.
 - InstaPay currently copies the supplied phone number. It does not initiate a payment.
 - GitHub Pages must be served over HTTPS for PWA installation/service worker support.
+
+DESIGN UPDATE:
+- Added the dark neon-blue handwritten Mobile City background with a dark overlay for text readability.
+- Added a glowing animated download arrow to the install button.
+- Background artwork is compressed to WebP to reduce download size.

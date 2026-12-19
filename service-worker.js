@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mobile-city-pwa-v1';
+const CACHE_NAME = 'mobile-city-pwa-v2';
 const APP_FILES = [
   './',
   './index.html',
@@ -6,7 +6,8 @@ const APP_FILES = [
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
-  './icon-512-maskable.png'
+  './icon-512-maskable.png',
+  './mobile-city-bg.webp'
 ];
 
 self.addEventListener('install', event => {
