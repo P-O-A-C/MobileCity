@@ -31,3 +31,8 @@ DESIGN UPDATE:
 - Added the dark neon-blue handwritten Mobile City background with a dark overlay for text readability.
 - Added a glowing animated download arrow to the install button.
 - Background artwork is compressed to WebP to reduce download size.
+
+LAYOUT UPDATE (v4):
+- On desktop/tablet widths above 620px, the introduction video appears on the left and the contact/payment/location actions appear in a right-hand column.
+- On narrow mobile screens, the layout stacks vertically for readability.
+- Service-worker cache version updated to v4 so returning visitors receive the latest layout.
