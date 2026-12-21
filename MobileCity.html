@@ -24,6 +24,12 @@
     h1 { margin:0; font-size:clamp(34px,8vw,52px); letter-spacing:-1.8px; }
     .tagline { margin:9px 0 0; color:var(--muted); font-size:14px; letter-spacing:2.3px; text-transform:uppercase; }
     .intro { color:var(--muted); line-height:1.6; margin:15px auto 0; max-width:470px; font-size:14px; }
+    .wallet-hero { width:min(100%,360px); min-height:68px; margin:20px auto 0; padding:12px 17px; display:flex; align-items:center; gap:13px; border:1px solid rgba(85,227,242,.55); border-radius:18px; color:#f4f7ff; text-align:left; text-decoration:none; background:linear-gradient(115deg,rgba(35,137,181,.38),rgba(32,65,115,.78)); box-shadow:0 12px 32px rgba(0,0,0,.22),0 0 24px rgba(53,167,255,.12); transition:transform .18s,border-color .18s; }
+    .wallet-hero:hover { transform:translateY(-2px); border-color:var(--cyan); }
+    .wallet-hero-icon { width:42px; height:42px; flex:0 0 42px; display:grid; place-items:center; border-radius:13px; color:#071321; font-size:23px; font-weight:900; background:linear-gradient(135deg,var(--cyan),var(--blue)); }
+    .wallet-hero b { display:block; font-size:15px; }
+    .wallet-hero small { display:block; margin-top:4px; color:#c5d7ef; font-size:11px; }
+    .wallet-hero-arrow { margin-left:auto; color:var(--cyan); font-size:22px; font-weight:800; }
     .section-title { margin:26px 0 12px; font-size:12px; color:#9fb5d6; letter-spacing:2px; text-transform:uppercase; }
     .showcase { display:grid; grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr); align-items:start; gap:clamp(18px,3vw,34px); }
     .video-column { display:flex; flex-direction:column; align-items:center; min-width:0; }
@@ -44,6 +50,9 @@
     @media(max-width:620px) {
       .wrap { width:calc(100% - 20px); padding:22px 0 30px; }
       header { margin-bottom:18px; }
+      .wallet-hero { width:min(100%,360px); min-height:62px; margin-top:16px; padding:10px 13px; }
+      .wallet-hero b { font-size:13px; }
+      .wallet-hero small { font-size:10px; }
       .showcase { grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); gap:10px; align-items:start; }
       .video-column { width:100%; align-items:stretch; }
       .video { width:100%; aspect-ratio:9/16; border-radius:15px; }
@@ -80,6 +89,11 @@
       <div class="mark" aria-label="Mobile City mark">MC</div>
       <h1>Mobile City</h1>
       <p class="tagline">Your Mobile World</p>
+      <a class="wallet-hero" href="https://quickstamployalty.com/enroll/3e72e911-d6df-4e81-893d-7836db089141" target="_blank" rel="noopener noreferrer">
+        <span class="wallet-hero-icon">✦</span>
+        <span><b>Add Your Loyalty Card</b><small>Join Mobile City Rewards</small></span>
+        <span class="wallet-hero-arrow">↗</span>
+      </a>
     </header>
 
     <p class="section-title">Discover Mobile City</p>
@@ -90,10 +104,6 @@
             <source src="./mobilecity.mp4" type="video/mp4">
             Your browser does not support HTML video.
           </video>
-        </section>
-        <section class="location">
-          <div><b>Mobile City — Branch Location</b><small>Open the branch location in Google Maps.</small></div>
-          <a href="https://maps.app.goo.gl/PWMrEZAzX9FSpTRE6?g_st=ic" target="_blank" rel="noopener noreferrer">GET DIRECTIONS ↗</a>
         </section>
       </div>
       <div class="details-column">
@@ -111,8 +121,8 @@
       <a class="tile" href="#" aria-label="Vodafone Cash — add payment details">
         <span class="icon">V</span><span><b>Vodafone Cash</b><small>Payment details to be added</small></span>
       </a>
-      <a class="tile wallet-tile" href="https://quickstamployalty.com/enroll/3e72e911-d6df-4e81-893d-7836db089141" target="_blank" rel="noopener noreferrer" aria-label="Join Mobile City loyalty program and get your card">
-        <span class="icon">＋</span><span><b>Get Loyalty Card</b><small>Add your Mobile City card to your wallet</small></span>
+      <a class="tile" href="https://maps.app.goo.gl/PWMrEZAzX9FSpTRE6?g_st=ic" target="_blank" rel="noopener noreferrer" aria-label="Open Mobile City branch location in Google Maps">
+        <span class="icon">⌖</span><span><b>Branch Location</b><small>Get directions to Mobile City</small></span>
       </a>
         </section>
 
