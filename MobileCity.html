@@ -23,13 +23,13 @@
     .mark { width:76px; height:76px; margin:0 auto 15px; border-radius:23px; display:grid; place-items:center; font-size:27px; font-weight:900; letter-spacing:-2px; color:#06101d; background:linear-gradient(135deg,var(--cyan),var(--blue)); box-shadow:0 12px 38px rgba(53,167,255,.28); }
     h1 { margin:0; font-size:clamp(34px,8vw,52px); letter-spacing:-1.8px; }
     .tagline { margin:9px 0 0; color:var(--muted); font-size:14px; letter-spacing:2.3px; text-transform:uppercase; }
-    .intro { color:var(--muted); line-height:1.6; margin:15px auto 0; max-width:470px; font-size:14px; }
-    .wallet-hero { width:min(100%,360px); min-height:68px; margin:20px auto 0; padding:12px 17px; display:flex; align-items:center; gap:13px; border:1px solid rgba(85,227,242,.55); border-radius:18px; color:#f4f7ff; text-align:left; text-decoration:none; background:linear-gradient(115deg,rgba(35,137,181,.38),rgba(32,65,115,.78)); box-shadow:0 12px 32px rgba(0,0,0,.22),0 0 24px rgba(53,167,255,.12); transition:transform .18s,border-color .18s; }
-    .wallet-hero:hover { transform:translateY(-2px); border-color:var(--cyan); }
-    .wallet-hero-icon { width:42px; height:42px; flex:0 0 42px; display:grid; place-items:center; border-radius:13px; color:#071321; font-size:23px; font-weight:900; background:linear-gradient(135deg,var(--cyan),var(--blue)); }
+    .wallet-hero { width:min(100%,370px); min-height:72px; margin:22px auto 0; padding:13px 18px; display:flex; align-items:center; gap:14px; border:1px solid rgba(85,227,242,.55); border-radius:19px; color:#f4f7ff; text-align:left; text-decoration:none; background:linear-gradient(115deg,rgba(35,137,181,.42),rgba(32,65,115,.82)); box-shadow:0 12px 32px rgba(0,0,0,.24),0 0 24px rgba(53,167,255,.13); }
+    .wallet-hero-icon { width:44px; height:44px; flex:0 0 44px; display:grid; place-items:center; border-radius:14px; color:#071321; font-size:24px; font-weight:900; background:linear-gradient(135deg,var(--cyan),var(--blue)); }
+    .wallet-hero-copy { min-width:0; }
     .wallet-hero b { display:block; font-size:15px; }
     .wallet-hero small { display:block; margin-top:4px; color:#c5d7ef; font-size:11px; }
-    .wallet-hero-arrow { margin-left:auto; color:var(--cyan); font-size:22px; font-weight:800; }
+    .wallet-hero-arrow { margin-left:auto; color:var(--cyan); font-size:23px; font-weight:800; }
+    .intro { color:var(--muted); line-height:1.6; margin:15px auto 0; max-width:470px; font-size:14px; }
     .section-title { margin:26px 0 12px; font-size:12px; color:#9fb5d6; letter-spacing:2px; text-transform:uppercase; }
     .showcase { display:grid; grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr); align-items:start; gap:clamp(18px,3vw,34px); }
     .video-column { display:flex; flex-direction:column; align-items:center; min-width:0; }
@@ -42,7 +42,7 @@
     a.tile:hover, button.tile:hover { transform:translateY(-2px); border-color:rgba(85,227,242,.55); background:rgba(24,40,67,.95); }
     .icon { width:43px; height:43px; flex:0 0 43px; border-radius:13px; display:grid; place-items:center; background:rgba(53,167,255,.13); color:var(--cyan); font-size:20px; font-weight:800; }
     .tile b { display:block; font-size:14px; } .tile small { display:block; margin-top:5px; color:var(--muted); font-size:11px; }
-    .location { width:min(100%,330px); margin:14px auto 0; padding:16px; border:1px solid rgba(85,227,242,.28); border-radius:18px; background:linear-gradient(110deg,rgba(27,91,119,.27),rgba(17,27,47,.88)); display:grid; grid-template-columns:minmax(0,1fr) max-content; align-items:center; gap:12px; }
+    .location { width:100%; margin:12px 0 0; padding:16px; border:1px solid rgba(85,227,242,.28); border-radius:18px; background:linear-gradient(110deg,rgba(27,91,119,.27),rgba(17,27,47,.88)); display:grid; grid-template-columns:minmax(0,1fr) max-content; align-items:center; gap:12px; }
     .location > div { min-width:0; }
     .location b { display:block; } .location small { display:block; margin-top:5px; color:var(--muted); }
     .location a { display:inline-flex; align-items:center; justify-content:center; width:max-content; max-width:100%; flex:0 0 auto; white-space:nowrap; padding:12px 14px; border-radius:12px; color:#06101d; text-decoration:none; font-weight:800; font-size:11px; line-height:1.15; background:linear-gradient(135deg,var(--cyan),var(--blue)); }
@@ -50,9 +50,6 @@
     @media(max-width:620px) {
       .wrap { width:calc(100% - 20px); padding:22px 0 30px; }
       header { margin-bottom:18px; }
-      .wallet-hero { width:min(100%,360px); min-height:62px; margin-top:16px; padding:10px 13px; }
-      .wallet-hero b { font-size:13px; }
-      .wallet-hero small { font-size:10px; }
       .showcase { grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); gap:10px; align-items:start; }
       .video-column { width:100%; align-items:stretch; }
       .video { width:100%; aspect-ratio:9/16; border-radius:15px; }
@@ -91,7 +88,7 @@
       <p class="tagline">Your Mobile World</p>
       <a class="wallet-hero" href="https://quickstamployalty.com/enroll/3e72e911-d6df-4e81-893d-7836db089141" target="_blank" rel="noopener noreferrer">
         <span class="wallet-hero-icon">✦</span>
-        <span><b>Add Your Loyalty Card</b><small>Join Mobile City Rewards</small></span>
+        <span class="wallet-hero-copy"><b>Add Your Loyalty Card</b><small>Join Mobile City Rewards</small></span>
         <span class="wallet-hero-arrow">↗</span>
       </a>
     </header>
@@ -121,9 +118,10 @@
       <a class="tile" href="#" aria-label="Vodafone Cash — add payment details">
         <span class="icon">V</span><span><b>Vodafone Cash</b><small>Payment details to be added</small></span>
       </a>
-      <a class="tile" href="https://maps.app.goo.gl/PWMrEZAzX9FSpTRE6?g_st=ic" target="_blank" rel="noopener noreferrer" aria-label="Open Mobile City branch location in Google Maps">
-        <span class="icon">⌖</span><span><b>Branch Location</b><small>Get directions to Mobile City</small></span>
-      </a>
+      <section class="location">
+        <div><b>Mobile City — Branch Location</b><small>Open the branch location in Google Maps.</small></div>
+        <a href="https://maps.app.goo.gl/PWMrEZAzX9FSpTRE6?g_st=ic" target="_blank" rel="noopener noreferrer">GET DIRECTIONS ↗</a>
+      </section>
         </section>
 
       </div>
