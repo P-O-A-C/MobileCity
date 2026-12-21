@@ -23,12 +23,6 @@
     .mark { width:76px; height:76px; margin:0 auto 15px; border-radius:23px; display:grid; place-items:center; font-size:27px; font-weight:900; letter-spacing:-2px; color:#06101d; background:linear-gradient(135deg,var(--cyan),var(--blue)); box-shadow:0 12px 38px rgba(53,167,255,.28); }
     h1 { margin:0; font-size:clamp(34px,8vw,52px); letter-spacing:-1.8px; }
     .tagline { margin:9px 0 0; color:var(--muted); font-size:14px; letter-spacing:2.3px; text-transform:uppercase; }
-    .wallet-hero { width:min(100%,370px); min-height:72px; margin:22px auto 0; padding:13px 18px; display:flex; align-items:center; gap:14px; border:1px solid rgba(85,227,242,.55); border-radius:19px; color:#f4f7ff; text-align:left; text-decoration:none; background:linear-gradient(115deg,rgba(35,137,181,.42),rgba(32,65,115,.82)); box-shadow:0 12px 32px rgba(0,0,0,.24),0 0 24px rgba(53,167,255,.13); }
-    .wallet-hero-icon { width:44px; height:44px; flex:0 0 44px; display:grid; place-items:center; border-radius:14px; color:#071321; font-size:24px; font-weight:900; background:linear-gradient(135deg,var(--cyan),var(--blue)); }
-    .wallet-hero-copy { min-width:0; }
-    .wallet-hero b { display:block; font-size:15px; }
-    .wallet-hero small { display:block; margin-top:4px; color:#c5d7ef; font-size:11px; }
-    .wallet-hero-arrow { margin-left:auto; color:var(--cyan); font-size:23px; font-weight:800; }
     .intro { color:var(--muted); line-height:1.6; margin:15px auto 0; max-width:470px; font-size:14px; }
     .section-title { margin:26px 0 12px; font-size:12px; color:#9fb5d6; letter-spacing:2px; text-transform:uppercase; }
     .showcase { display:grid; grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr); align-items:start; gap:clamp(18px,3vw,34px); }
@@ -42,6 +36,12 @@
     a.tile:hover, button.tile:hover { transform:translateY(-2px); border-color:rgba(85,227,242,.55); background:rgba(24,40,67,.95); }
     .icon { width:43px; height:43px; flex:0 0 43px; border-radius:13px; display:grid; place-items:center; background:rgba(53,167,255,.13); color:var(--cyan); font-size:20px; font-weight:800; }
     .tile b { display:block; font-size:14px; } .tile small { display:block; margin-top:5px; color:var(--muted); font-size:11px; }
+    .wallet-under-video { box-sizing:border-box; width:100%; min-height:76px; margin:16px 0 0; padding:12px 15px; display:flex; align-items:center; gap:12px; border:1px solid rgba(85,227,242,.55); border-radius:17px; color:#f4f7ff; text-align:left; text-decoration:none; background:linear-gradient(115deg,rgba(35,137,181,.38),rgba(32,65,115,.82)); box-shadow:0 10px 28px rgba(0,0,0,.2); }
+    .wallet-under-icon { width:43px; height:43px; flex:0 0 43px; display:grid; place-items:center; border-radius:13px; color:#071321; font-size:23px; font-weight:900; background:linear-gradient(135deg,var(--cyan),var(--blue)); }
+    .wallet-under-copy { min-width:0; }
+    .wallet-under-video b { display:block; font-size:15px; }
+    .wallet-under-video small { display:block; margin-top:4px; color:#c5d7ef; font-size:11px; }
+    .wallet-under-arrow { margin-left:auto; color:var(--cyan); font-size:23px; font-weight:800; }
     .location { width:100%; margin:12px 0 0; padding:16px; border:1px solid rgba(85,227,242,.28); border-radius:18px; background:linear-gradient(110deg,rgba(27,91,119,.27),rgba(17,27,47,.88)); display:grid; grid-template-columns:minmax(0,1fr) max-content; align-items:center; gap:12px; }
     .location > div { min-width:0; }
     .location b { display:block; } .location small { display:block; margin-top:5px; color:var(--muted); }
@@ -52,6 +52,9 @@
       header { margin-bottom:18px; }
       .showcase { grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); gap:10px; align-items:start; }
       .video-column { width:100%; align-items:stretch; }
+      .wallet-under-video { box-sizing:border-box; width:100%; min-height:68px; margin:12px 0 0; padding:10px 12px; gap:10px; }
+      .wallet-under-video b { font-size:13px; }
+      .wallet-under-video small { font-size:10px; }
       .video { width:100%; aspect-ratio:9/16; border-radius:15px; }
       .video video { border-radius:14px; }
       .details-column { width:100%; }
@@ -86,18 +89,13 @@
       <div class="mark" aria-label="Mobile City mark">MC</div>
       <h1>Mobile City</h1>
       <p class="tagline">Your Mobile World</p>
-      <a class="wallet-hero" href="https://quickstamployalty.com/enroll/3e72e911-d6df-4e81-893d-7836db089141" target="_blank" rel="noopener noreferrer">
-        <span class="wallet-hero-icon">✦</span>
-        <span class="wallet-hero-copy"><b>Add Your Loyalty Card</b><small>Join Mobile City Rewards</small></span>
-        <span class="wallet-hero-arrow">↗</span>
-      </a>
     </header>
 
     <p class="section-title">Discover Mobile City</p>
     <div class="showcase">
       <div class="video-column">
         <section class="video" aria-label="Mobile City introduction video">
-          <video controls playsinline preload="metadata">
+          <video controls autoplay muted playsinline webkit-playsinline preload="auto">
             <source src="./mobilecity.mp4" type="video/mp4">
             Your browser does not support HTML video.
           </video>
@@ -126,6 +124,11 @@
 
       </div>
     </div>
+    <a class="wallet-under-video wallet-full-width" href="https://quickstamployalty.com/enroll/3e72e911-d6df-4e81-893d-7836db089141" target="_blank" rel="noopener noreferrer" aria-label="Add your Mobile City loyalty card">
+      <span class="wallet-under-icon">✦</span>
+      <span class="wallet-under-copy"><b>Add Your Loyalty Card</b><small>Join Mobile City Rewards</small></span>
+      <span class="wallet-under-arrow">↗</span>
+    </a>
     <footer>© <span id="year"></span> MOBILE CITY · ALL RIGHTS RESERVED</footer>
   </main>
   <script>
