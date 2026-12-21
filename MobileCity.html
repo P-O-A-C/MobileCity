@@ -117,9 +117,9 @@
       <a class="tile" href="https://www.instagram.com/mobilecity1941/" target="_blank" rel="noopener noreferrer">
         <span class="icon">◎</span><span><b>Instagram</b><small>Follow Mobile City</small></span>
       </a>
-      <button class="tile" type="button" id="instapayBtn">
-        <span class="icon">IP</span><span><b>InstaPay</b><small>01022667479 · Tap to copy</small></span>
-      </button>
+      <a class="tile" href="https://ipn.eg/S/xmpxj667479/instapay/50uwfo" target="_blank" rel="noopener noreferrer">
+        <span class="icon">IP</span><span><b>InstaPay</b><small>Tap to pay with InstaPay</small></span>
+      </a>
       <a class="tile" href="http://vf.eg/vfcash?id=mt" aria-label="Vodafone Cash — copy number and open Send Money" onclick="return copyAndOpenVodafoneCash(event)">
         <span class="icon">V</span><span><b>Vodafone Cash</b><small>01080134830 · Tap to send</small></span>
       </a>
@@ -175,15 +175,6 @@
       window.location.href = 'http://vf.eg/vfcash?id=mt';
       return false;
     }
-
-    document.getElementById('instapayBtn').addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText('01022667479');
-        alert('InstaPay number copied: 01022667479');
-      } catch (error) {
-        prompt('Copy the InstaPay number:', '01022667479');
-      }
-    });
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
