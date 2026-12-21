@@ -120,8 +120,8 @@
       <button class="tile" type="button" id="instapayBtn">
         <span class="icon">IP</span><span><b>InstaPay</b><small>01022667479 · Tap to copy</small></span>
       </button>
-      <a class="tile" href="#" aria-label="Vodafone Cash — add payment details">
-        <span class="icon">V</span><span><b>Vodafone Cash</b><small>Payment details to be added</small></span>
+      <a class="tile" href="http://vf.eg/vfcash?id=mt" aria-label="Vodafone Cash — copy number and open Send Money" onclick="return copyAndOpenVodafoneCash(event)">
+        <span class="icon">V</span><span><b>Vodafone Cash</b><small>01080134830 · Tap to send</small></span>
       </a>
         </section>
 
@@ -163,6 +163,18 @@
     });
 
     window.addEventListener('load', startMobileCityVideo, { once:true });
+
+    async function copyAndOpenVodafoneCash(event) {
+      event.preventDefault();
+      const number = '01080134830';
+      try {
+        await navigator.clipboard.writeText(number);
+      } catch (error) {
+        prompt('Copy the Vodafone Cash number:', number);
+      }
+      window.location.href = 'http://vf.eg/vfcash?id=mt';
+      return false;
+    }
 
     document.getElementById('instapayBtn').addEventListener('click', async () => {
       try {
