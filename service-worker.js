@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mobile-city-pwa-v8';
+const CACHE_NAME = 'mobile-city-pwa-v9';
 const APP_FILES = [
   './',
   './index.html',
