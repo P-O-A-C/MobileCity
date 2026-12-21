@@ -19,7 +19,7 @@
     body::before { content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.10; background-image:linear-gradient(rgba(100,160,220,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(100,160,220,.16) 1px,transparent 1px); background-size:42px 42px; mask-image:linear-gradient(to bottom,black,transparent 85%); }
     body::after { content:""; position:fixed; inset:0; z-index:0; pointer-events:none; background:linear-gradient(180deg,rgba(5,12,25,.76),rgba(5,12,25,.84)),url("./mobile-city-bg.webp") center center / cover no-repeat; opacity:.95; }
     .wrap { width:min(100% - 32px,980px); margin:0 auto; padding:34px 0 42px; position:relative; z-index:1; }
-    header { text-align:center; margin-bottom:24px; }
+    header { text-align:center; margin-bottom:24px; visibility:hidden; }
     .mark { width:76px; height:76px; margin:0 auto 15px; border-radius:23px; display:grid; place-items:center; font-size:27px; font-weight:900; letter-spacing:-2px; color:#06101d; background:linear-gradient(135deg,var(--cyan),var(--blue)); box-shadow:0 12px 38px rgba(53,167,255,.28); }
     h1 { margin:0; font-size:clamp(34px,8vw,52px); letter-spacing:-1.8px; }
     .tagline { margin:9px 0 0; color:var(--muted); font-size:14px; letter-spacing:2.3px; text-transform:uppercase; }
@@ -42,10 +42,10 @@
     .wallet-under-video b { display:block; font-size:15px; }
     .wallet-under-video small { display:block; margin-top:4px; color:#c5d7ef; font-size:11px; }
     .wallet-under-arrow { margin-left:auto; color:var(--cyan); font-size:23px; font-weight:800; }
-    .location { width:100%; margin:12px 0 0; padding:16px; border:1px solid rgba(85,227,242,.28); border-radius:18px; background:linear-gradient(110deg,rgba(27,91,119,.27),rgba(17,27,47,.88)); display:grid; grid-template-columns:minmax(0,1fr) max-content; align-items:center; gap:12px; }
+    .location { box-sizing:border-box; width:100%; margin:16px 0 0; padding:16px 18px; border:1px solid rgba(85,227,242,.38); border-radius:18px; background:linear-gradient(110deg,rgba(27,91,119,.34),rgba(17,27,47,.92)); display:grid; grid-template-columns:minmax(0,1fr) max-content; align-items:center; gap:14px; }
     .location > div { min-width:0; }
     .location b { display:block; } .location small { display:block; margin-top:5px; color:var(--muted); }
-    .location a { display:inline-flex; align-items:center; justify-content:center; width:max-content; max-width:100%; flex:0 0 auto; white-space:nowrap; padding:12px 14px; border-radius:12px; color:#06101d; text-decoration:none; font-weight:800; font-size:11px; line-height:1.15; background:linear-gradient(135deg,var(--cyan),var(--blue)); }
+    .location a { display:inline-flex; align-items:center; justify-content:center; width:max-content; max-width:100%; flex:0 0 auto; white-space:nowrap; padding:12px 16px; border-radius:12px; color:#06101d; text-decoration:none; font-weight:800; font-size:11px; line-height:1.15; background:linear-gradient(135deg,var(--cyan),var(--blue)); }
     footer { text-align:center; color:#7e8ca7; font-size:11px; margin-top:30px; letter-spacing:.5px; }
     @media(max-width:620px) {
       .wrap { width:calc(100% - 20px); padding:22px 0 30px; }
@@ -79,7 +79,8 @@
       .location { grid-template-columns:minmax(0,1fr); gap:6px; padding:9px; }
       .location b { font-size:10px; }
       .location small { font-size:8px; }
-      .location a { width:100%; padding:9px 8px; font-size:9px; }
+      .location { grid-template-columns:minmax(0,1fr) max-content; gap:9px; padding:12px; }
+      .location a { width:max-content; padding:10px 11px; font-size:9px; }
     }
   </style>
 </head>
@@ -104,6 +105,9 @@
       <div class="details-column">
         <p class="section-title">Connect with us</p>
         <section class="grid">
+      <a class="tile" href="https://quickstamployalty.com/enroll/3e72e911-d6df-4e81-893d-7836db089141" target="_blank" rel="noopener noreferrer" aria-label="Add your Mobile City loyalty card">
+        <span class="icon">✦</span><span><b>Add Your Loyalty Card</b><small>Join Mobile City Rewards</small></span>
+      </a>
       <a class="tile" href="https://www.instagram.com/mobilecity1941/" target="_blank" rel="noopener noreferrer">
         <span class="icon">◎</span><span><b>Instagram</b><small>Follow Mobile City</small></span>
       </a>
@@ -116,19 +120,14 @@
       <a class="tile" href="#" aria-label="Vodafone Cash — add payment details">
         <span class="icon">V</span><span><b>Vodafone Cash</b><small>Payment details to be added</small></span>
       </a>
-      <section class="location">
-        <div><b>Mobile City — Branch Location</b><small>Open the branch location in Google Maps.</small></div>
-        <a href="https://maps.app.goo.gl/PWMrEZAzX9FSpTRE6?g_st=ic" target="_blank" rel="noopener noreferrer">GET DIRECTIONS ↗</a>
-      </section>
         </section>
 
       </div>
     </div>
-    <a class="wallet-under-video wallet-full-width" href="https://quickstamployalty.com/enroll/3e72e911-d6df-4e81-893d-7836db089141" target="_blank" rel="noopener noreferrer" aria-label="Add your Mobile City loyalty card">
-      <span class="wallet-under-icon">✦</span>
-      <span class="wallet-under-copy"><b>Add Your Loyalty Card</b><small>Join Mobile City Rewards</small></span>
-      <span class="wallet-under-arrow">↗</span>
-    </a>
+    <section class="location">
+      <div><b>Mobile City — Branch Location</b><small>Open the branch location in Google Maps.</small></div>
+      <a href="https://maps.app.goo.gl/PWMrEZAzX9FSpTRE6?g_st=ic" target="_blank" rel="noopener noreferrer">GET DIRECTIONS ↗</a>
+    </section>
     <footer>© <span id="year"></span> MOBILE CITY · ALL RIGHTS RESERVED</footer>
   </main>
   <script>
