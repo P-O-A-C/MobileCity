@@ -36,7 +36,7 @@
     a.tile:hover, button.tile:hover { transform:translateY(-2px); border-color:rgba(85,227,242,.55); background:rgba(24,40,67,.95); }
     .icon { width:43px; height:43px; flex:0 0 43px; border-radius:13px; display:grid; place-items:center; background:rgba(53,167,255,.13); color:var(--cyan); font-size:20px; font-weight:800; }
     .tile b { display:block; font-size:14px; } .tile small { display:block; margin-top:5px; color:var(--muted); font-size:11px; }
-    .location { width:min(100%,330px); margin:14px auto 0; padding:16px; border:1px solid rgba(85,227,242,.28); border-radius:18px; background:linear-gradient(110deg,rgba(27,91,119,.27),rgba(17,27,47,.88)); display:grid; grid-template-columns:minmax(0,1fr) max-content; align-items:center; gap:12px; }
+    .location { width:100%; margin:10px 0 0; grid-column:1 / -1; padding:16px; border:1px solid rgba(85,227,242,.28); border-radius:18px; background:linear-gradient(110deg,rgba(27,91,119,.27),rgba(17,27,47,.88)); display:grid; grid-template-columns:minmax(0,1fr) max-content; align-items:center; gap:12px; }
     .location > div { min-width:0; }
     .location b { display:block; } .location small { display:block; margin-top:5px; color:var(--muted); }
     .location a { display:inline-flex; align-items:center; justify-content:center; width:max-content; max-width:100%; flex:0 0 auto; white-space:nowrap; padding:12px 14px; border-radius:12px; color:#06101d; text-decoration:none; font-weight:800; font-size:11px; line-height:1.15; background:linear-gradient(135deg,var(--cyan),var(--blue)); }
@@ -54,11 +54,13 @@
       a.tile,button.tile { min-height:62px; padding:9px 8px; gap:8px; border-radius:12px; }
       .icon { width:32px; height:32px; flex-basis:32px; border-radius:10px; font-size:15px; }
       .tile b { font-size:12px; } .tile small { font-size:9px; line-height:1.3; }
-      .location { width:100%; margin:10px 0 0; padding:12px; border-radius:12px; gap:8px; grid-template-columns:minmax(0,1fr); align-items:stretch; }
-      .location > div { min-width:0; width:100%; }
-      .location b { display:block; font-size:11px; line-height:1.3; white-space:nowrap; }
-      .location small { display:block; font-size:9px; line-height:1.3; white-space:nowrap; }
-      .location a { display:flex; width:100%; max-width:100%; flex:0 0 auto; white-space:nowrap; text-align:center; padding:10px 11px; font-size:9px; }
+      /* Mobile: keep the location card directly beneath Vodafone Cash in the right column. */
+      .details-column .grid { display:flex; flex-direction:column; align-items:stretch; }
+      .details-column .location { display:grid; width:100%; min-width:0; grid-column:auto; margin:8px 0 0; padding:12px; border-radius:12px; gap:8px; grid-template-columns:minmax(0,1fr); align-items:stretch; }
+      .details-column .location > div { min-width:0; width:100%; }
+      .details-column .location b { display:block; font-size:11px; line-height:1.3; white-space:nowrap; }
+      .details-column .location small { display:block; font-size:9px; line-height:1.3; white-space:nowrap; }
+      .details-column .location a { display:flex; width:100%; max-width:100%; flex:0 0 auto; white-space:nowrap; text-align:center; padding:10px 11px; font-size:9px; }
       .section-title { margin-top:18px; }
     }
     @media(max-width:360px) {
@@ -66,8 +68,8 @@
       a.tile,button.tile { padding:8px 6px; gap:6px; min-height:58px; }
       .icon { width:28px; height:28px; flex-basis:28px; }
       .tile b { font-size:11px; } .tile small { font-size:8px; }
-      .location { grid-template-columns:minmax(0,1fr); gap:6px; padding:10px; }
-      .location a { width:100%; max-width:100%; padding:9px 8px; font-size:8px; }
+      .details-column .location { grid-template-columns:minmax(0,1fr); gap:6px; padding:10px; }
+      .details-column .location a { width:100%; max-width:100%; padding:9px 8px; font-size:8px; }
     }
   </style>
 </head>
@@ -104,10 +106,10 @@
       <a class="tile" href="#" aria-label="Vodafone Cash — add payment details">
         <span class="icon">V</span><span><b>Vodafone Cash</b><small>Payment details to be added</small></span>
       </a>
-        </section>
-        <section class="location">
-          <div><b>Branch Location</b><small>Open in Google Maps</small></div>
-          <a href="https://maps.app.goo.gl/PWMrEZAzX9FSpTRE6?g_st=ic" target="_blank" rel="noopener noreferrer">GET DIRECTIONS ↗</a>
+      <section class="location">
+        <div><b>Branch Location</b><small>Open in Google Maps</small></div>
+        <a href="https://maps.app.goo.gl/PWMrEZAzX9FSpTRE6?g_st=ic" target="_blank" rel="noopener noreferrer">GET DIRECTIONS ↗</a>
+      </section>
         </section>
       </div>
     </div>
@@ -132,65 +134,3 @@
   </script>
 </body>
 </html>
-
-# إعداد الدخول الموحد واستعادة كلمة المرور بالموبايل
-
-## ما الذي تغيّر؟
-- صفحة `/login` أصبحت صفحة دخول موحدة للبريد وكلمة المرور للشركات والموظفين، بدون رابط أو زر إنشاء شركة.
-- إنشاء الشركات يظل داخل صفحة مسؤول POAC `/poac` فقط.
-- إضافة صفحة `/forgot-password` لاستعادة الحساب عبر SMS إلى رقم الهاتف الموثّق.
-- عند تفعيل دعوة مدير أو موظف، يجب إدخال رقم هاتف وتأكيده برسالة SMS.
-- الحسابات القديمة التي لا تحتوي على هاتف ستظهر لها بطاقة تأمين الحساب بعد تسجيل الدخول لإضافة رقم موثّق.
-- صفحة إعداد أول مسؤول `/setup` أصبحت تطلب تأكيد رقم الهاتف كذلك، ولا تظهر كرابط في صفحة الدخول العامة.
-- كود البطاقة، QR، ألوان الشركات، وتصميم كروت الولاء لم يتم تعديلها.
-
-## 1) تشغيل ترحيل D1 مرة واحدة
-من مجلد `poac-wallet-platform/cloudflare`:
-
-```bash
-npx wrangler d1 migrations apply poac-wallet-dev --remote
-```
-
-تأكد من أن `database_name` و`database_id` في `wrangler.toml` يشيران إلى قاعدة POAC Wallet الصحيحة قبل التنفيذ.
-
-## 2) إعداد Twilio Verify
-أنشئ Verify Service في حساب Twilio. بعد ذلك خزّن بيانات الاعتماد كـ Cloudflare Worker Secrets، ولا تضعها في ملفات GitHub:
-
-```bash
-npx wrangler secret put TWILIO_API_KEY_SID
-npx wrangler secret put TWILIO_API_KEY_SECRET
-npx wrangler secret put TWILIO_VERIFY_SERVICE_SID
-```
-
-يمكن استخدام `TWILIO_ACCOUNT_SID` و`TWILIO_AUTH_TOKEN` بدلاً من API Key SID/Secret إذا كان هذا هو أسلوب الحساب لديك. يفضّل استخدام API Key محدود الصلاحيات للإنتاج.
-
-## 3) نشر Worker
-
-```bash
-npx wrangler deploy
-```
-
-## 4) ملاحظات تشغيلية
-- أرقام الهواتف يجب أن تكون بصيغة E.164، مثل رقم مصر `+2010XXXXXXXX`.
-- الرسائل لا تُرسل حتى يتم ضبط أسرار Twilio وVerify Service SID.
-- Twilio Verify يرسل ويطابق رموز SMS؛ الرمز الصحيح تتم صلاحيته من خلال الخدمة.
-- يوجد تحديد للمعدل: رسالة واحدة لكل رقم في الدقيقة، وخمس رسائل للرقم في الساعة من خلال التطبيق، بالإضافة إلى حدود Twilio.
-- إذا كان الحساب قديماً ولا يوجد له رقم موثّق، يجب عليه تسجيل الدخول أولاً وإضافة الرقم من لوحة الحساب.
-- استعادة كلمة المرور تنهي الجلسات الحالية للحساب بعد تغيير كلمة المرور.
-
-2139b-12967
-39ca5-cd375
-34ea3-be0ae
-38055-1d74a
-9ffdb-bef3c
-29de5-84e07
-5ca3c-d9fc6
-4e9e2-79844
-5eff4-55efb
-361ff-e0b52
-71e46-ec9fc
-33fc8-eab70
-2f1e3-bb5ff
-260ba-14248
-11d27-b3a45
-91c1a-3c2d4
