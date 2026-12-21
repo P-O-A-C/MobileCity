@@ -20,11 +20,8 @@ iPhone:
 Open the website in Safari > Share > Add to Home Screen.
 
 VIDEO:
-The page currently keeps the video placeholder. When ready, add mobilecity.mp4 to this same repository root and replace the video placeholder section in index.html with:
-<video controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
-  <source src="./mobilecity.mp4" type="video/mp4">
-</video>
-
+- The introduction video is included as mobilecity.mp4 in the repository root.
+- index.html displays it in the existing Discover Mobile City video section.
 NOTES:
 - Facebook and Vodafone Cash are still placeholders because their official details were not supplied.
 - InstaPay currently copies the supplied phone number. It does not initiate a payment.

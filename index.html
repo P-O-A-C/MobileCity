@@ -25,10 +25,8 @@
     .tagline { margin:9px 0 0; color:var(--muted); font-size:14px; letter-spacing:2.3px; text-transform:uppercase; }
     .intro { color:var(--muted); line-height:1.6; margin:15px auto 0; max-width:470px; font-size:14px; }
     .section-title { margin:26px 0 12px; font-size:12px; color:#9fb5d6; letter-spacing:2px; text-transform:uppercase; }
-    .video { aspect-ratio:16/9; border:1px solid var(--line); border-radius:22px; background:linear-gradient(135deg,rgba(28,62,105,.85),rgba(10,18,34,.95)); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; text-align:center; padding:20px; box-shadow:0 18px 50px rgba(0,0,0,.22); overflow:hidden; }
-    .video video { width:100%; height:100%; object-fit:cover; border-radius:16px; }
-    .play { width:58px; height:58px; border-radius:50%; display:grid; place-items:center; border:1px solid rgba(255,255,255,.45); background:rgba(53,167,255,.18); color:white; font-size:24px; padding-left:4px; }
-    .video strong { font-size:16px; } .video small { color:var(--muted); }
+    .video { width:min(100%,360px); aspect-ratio:9/16; margin:0 auto; border:1px solid var(--line); border-radius:22px; background:#05080f; display:block; padding:0; box-shadow:0 18px 50px rgba(0,0,0,.22); overflow:hidden; }
+    .video video { display:block; width:100%; height:100%; object-fit:contain; border-radius:21px; background:#000; }
     .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
     a.tile, button.tile { min-height:78px; display:flex; align-items:center; gap:13px; padding:15px; border:1px solid var(--line); border-radius:17px; background:var(--panel); color:var(--text); text-decoration:none; transition:transform .18s,border-color .18s,background .18s; backdrop-filter:blur(12px); font:inherit; text-align:left; width:100%; }
     a.tile:hover, button.tile:hover { transform:translateY(-2px); border-color:rgba(85,227,242,.55); background:rgba(24,40,67,.95); }
@@ -63,10 +61,11 @@
     <div id="iosHelp" class="ios-help">To install Mobile City: tap the Share button in Safari, then choose “Add to Home Screen”.</div>
 
     <p class="section-title">Discover Mobile City</p>
-    <section class="video" aria-label="Introduction video">
-      <div class="play" aria-hidden="true">▶</div>
-      <strong>Mobile City — Introduction Video</strong>
-      <small>Add your video as <b>mobilecity.mp4</b> in this same folder.</small>
+    <section class="video" aria-label="Mobile City introduction video">
+      <video controls playsinline preload="metadata">
+        <source src="./mobilecity.mp4" type="video/mp4">
+        Your browser does not support HTML video.
+      </video>
     </section>
 
     <p class="section-title">Connect with us</p>
