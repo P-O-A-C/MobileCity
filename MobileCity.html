@@ -36,7 +36,7 @@
     a.tile:hover, button.tile:hover { transform:translateY(-2px); border-color:rgba(85,227,242,.55); background:rgba(24,40,67,.95); }
     .icon { width:43px; height:43px; flex:0 0 43px; border-radius:13px; display:grid; place-items:center; background:rgba(53,167,255,.13); color:var(--cyan); font-size:20px; font-weight:800; }
     .tile b { display:block; font-size:14px; } .tile small { display:block; margin-top:5px; color:var(--muted); font-size:11px; }
-    .location { width:100%; margin:10px 0 0; grid-column:1 / -1; padding:16px; border:1px solid rgba(85,227,242,.28); border-radius:18px; background:linear-gradient(110deg,rgba(27,91,119,.27),rgba(17,27,47,.88)); display:grid; grid-template-columns:minmax(0,1fr) max-content; align-items:center; gap:12px; }
+    .location { width:min(100%,330px); margin:14px auto 0; padding:16px; border:1px solid rgba(85,227,242,.28); border-radius:18px; background:linear-gradient(110deg,rgba(27,91,119,.27),rgba(17,27,47,.88)); display:grid; grid-template-columns:minmax(0,1fr) max-content; align-items:center; gap:12px; }
     .location > div { min-width:0; }
     .location b { display:block; } .location small { display:block; margin-top:5px; color:var(--muted); }
     .location a { display:inline-flex; align-items:center; justify-content:center; width:max-content; max-width:100%; flex:0 0 auto; white-space:nowrap; padding:12px 14px; border-radius:12px; color:#06101d; text-decoration:none; font-weight:800; font-size:11px; line-height:1.15; background:linear-gradient(135deg,var(--cyan),var(--blue)); }
@@ -54,13 +54,12 @@
       a.tile,button.tile { min-height:62px; padding:9px 8px; gap:8px; border-radius:12px; }
       .icon { width:32px; height:32px; flex-basis:32px; border-radius:10px; font-size:15px; }
       .tile b { font-size:12px; } .tile small { font-size:9px; line-height:1.3; }
-      /* Mobile: keep the location card directly beneath Vodafone Cash in the right column. */
-      .details-column .grid { display:flex; flex-direction:column; align-items:stretch; }
-      .details-column .location { display:grid; width:100%; min-width:0; grid-column:auto; margin:8px 0 0; padding:12px; border-radius:12px; gap:8px; grid-template-columns:minmax(0,1fr); align-items:stretch; }
-      .details-column .location > div { min-width:0; width:100%; }
-      .details-column .location b { display:block; font-size:11px; line-height:1.3; white-space:nowrap; }
-      .details-column .location small { display:block; font-size:9px; line-height:1.3; white-space:nowrap; }
-      .details-column .location a { display:flex; width:100%; max-width:100%; flex:0 0 auto; white-space:nowrap; text-align:center; padding:10px 11px; font-size:9px; }
+      .location { width:100%; min-width:0; margin:10px 0 0; padding:10px; border-radius:12px; gap:8px; grid-template-columns:minmax(0,1fr); align-items:stretch; }
+      .location > div { min-width:0; width:100%; overflow:hidden; }
+      .location b, .location small { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .location b { font-size:11px; line-height:1.3; }
+      .location small { font-size:9px; line-height:1.3; }
+      .location a { display:flex; width:100%; min-width:0; max-width:100%; flex:0 0 auto; white-space:nowrap; text-align:center; padding:10px 11px; font-size:10px; }
       .section-title { margin-top:18px; }
     }
     @media(max-width:360px) {
@@ -68,8 +67,10 @@
       a.tile,button.tile { padding:8px 6px; gap:6px; min-height:58px; }
       .icon { width:28px; height:28px; flex-basis:28px; }
       .tile b { font-size:11px; } .tile small { font-size:8px; }
-      .details-column .location { grid-template-columns:minmax(0,1fr); gap:6px; padding:10px; }
-      .details-column .location a { width:100%; max-width:100%; padding:9px 8px; font-size:8px; }
+      .location { grid-template-columns:minmax(0,1fr); gap:6px; padding:9px; }
+      .location b { font-size:10px; }
+      .location small { font-size:8px; }
+      .location a { width:100%; padding:9px 8px; font-size:9px; }
     }
   </style>
 </head>
@@ -90,6 +91,10 @@
             Your browser does not support HTML video.
           </video>
         </section>
+        <section class="location">
+          <div><b>Mobile City — Branch Location</b><small>Open the branch location in Google Maps.</small></div>
+          <a href="https://maps.app.goo.gl/PWMrEZAzX9FSpTRE6?g_st=ic" target="_blank" rel="noopener noreferrer">GET DIRECTIONS ↗</a>
+        </section>
       </div>
       <div class="details-column">
         <p class="section-title">Connect with us</p>
@@ -106,11 +111,11 @@
       <a class="tile" href="#" aria-label="Vodafone Cash — add payment details">
         <span class="icon">V</span><span><b>Vodafone Cash</b><small>Payment details to be added</small></span>
       </a>
-      <section class="location">
-        <div><b>Branch Location</b><small>Open in Google Maps</small></div>
-        <a href="https://maps.app.goo.gl/PWMrEZAzX9FSpTRE6?g_st=ic" target="_blank" rel="noopener noreferrer">GET DIRECTIONS ↗</a>
-      </section>
+      <a class="tile wallet-tile" href="https://quickstamployalty.com/enroll/3e72e911-d6df-4e81-893d-7836db089141" target="_blank" rel="noopener noreferrer" aria-label="Join Mobile City loyalty program and get your card">
+        <span class="icon">＋</span><span><b>Get Loyalty Card</b><small>Add your Mobile City card to your wallet</small></span>
+      </a>
         </section>
+
       </div>
     </div>
     <footer>© <span id="year"></span> MOBILE CITY · ALL RIGHTS RESERVED</footer>
