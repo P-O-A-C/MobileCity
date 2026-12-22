@@ -1,7 +1,7 @@
 const CACHE_NAME = 'mobile-city-pwa-v16';
 const APP_FILES = [
   './',
-  './index.html',
+  './MobileCity.html',
   './MobileCity.html',
   './manifest.json',
   './icon-192.png',
@@ -34,7 +34,7 @@ self.addEventListener('fetch', event => {
           caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
         }
         return response;
-      }).catch(() => caches.match('./index.html'));
+      }).catch(() => caches.match('./MobileCity.html'));
     })
   );
 });
