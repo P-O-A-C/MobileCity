@@ -4,7 +4,7 @@
   "short_name": "Mobile City",
   "description": "Mobile City official page",
   "lang": "en",
-  "start_url": "./index.html",
+  "start_url": "./MobileCity.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
